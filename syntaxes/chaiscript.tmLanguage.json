@@ -1,0 +1,153 @@
+{
+  "name": "ChaiScript",
+  "scopeName": "source.chaiscript",
+  "fileTypes": ["chai"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#keywords" },
+    { "include": "#storage" },
+    { "include": "#strings" },
+    { "include": "#numerics" },
+    { "include": "#operators" },
+    { "include": "#function-calls" },
+    { "include": "#class-definition" },
+    { "include": "#function-definition" }
+  ],
+  "repository": {
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.chaiscript",
+          "match": "\\b(if|else|while|for|foreach|switch|case|default|return|break|continue|try|catch|finally|throw)\\b"
+        },
+        {
+          "name": "constant.language.chaiscript",
+          "match": "\\b(true|false|null|NaN|Infinity)\\b"
+        },
+        {
+          "name": "keyword.operator.word.chaiscript",
+          "match": "\\b(and|or|not|in)\\b"
+        },
+        {
+          "name": "variable.language.this.chaiscript",
+          "match": "\\b(this|super)\\b"
+        }
+      ]
+    },
+    "storage": {
+      "patterns": [
+        {
+          "name": "storage.type.chaiscript",
+          "match": "\\b(var|const|auto|global|attr)\\b"
+        },
+        {
+          "name": "storage.type.class.chaiscript",
+          "match": "\\b(class)\\b"
+        },
+        {
+          "name": "storage.type.function.chaiscript",
+          "match": "\\b(function|def)\\b"
+        },
+        {
+          "name": "storage.modifier.chaiscript",
+          "match": "\\b(new|override)\\b"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.chaiscript",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.chaiscript",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": { "name": "punctuation.definition.comment.chaiscript" }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.chaiscript",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.chaiscript",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.chaiscript",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.chaiscript",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numerics": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.chaiscript",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.chaiscript",
+          "match": "\\b([0-9]+\\.[0-9]*|\\.[0-9]+|[0-9]+)([eE][+-]?[0-9]+)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arithmetic.chaiscript",
+          "match": "\\+\\+|--|\\+|-|\\*|\\/|%|\\+\\=|-\\=|\\*\\=|\\/\\=|%\\="
+        },
+        {
+          "name": "keyword.operator.logical.chaiscript",
+          "match": "&&|\\|\\||!|&|\\|"
+        },
+        {
+          "name": "keyword.operator.comparison.chaiscript",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.chaiscript",
+          "match": "="
+        }
+      ]
+    },
+    "function-calls": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.chaiscript" },
+        "2": { "name": "punctuation.definition.parameters.begin.chaiscript" }
+      }
+    },
+    "class-definition": {
+      "match": "\\b(class)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.class.chaiscript" },
+        "2": { "name": "entity.name.type.class.chaiscript" }
+      }
+    },
+    "function-definition": {
+      "match": "\\b(def|function)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.function.chaiscript" },
+        "2": { "name": "entity.name.function.chaiscript" }
+      }
+    }
+  }
+}

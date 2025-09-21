@@ -1,0 +1,139 @@
+{
+  "name": "chaiscript-lsp",
+  "displayName": "ChaiScript Language Server",
+  "description": "Language Server for ChaiScript with Crabviz integration",
+  "version": "1.0.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:chaiscript"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package",
+    "install-local": "npm run package && code --install-extension *.vsix",
+    "publish": "npx @vscode/vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^16.x",
+    "@types/vscode": "^1.60.0",
+    "typescript": "^4.8.4",
+    "@vscode/vsce": "^2.19.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^7.0.0",
+    "vscode-languageserver": "^7.0.0",
+    "vscode-languageserver-textdocument": "^1.0.7",
+    "vscode-uri": "^3.0.6"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "chaiscript",
+        "aliases": [
+          "ChaiScript",
+          "chaiscript"
+        ],
+        "extensions": [
+          ".chai",
+          ".chaiscript"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "chaiscript.visualizeReferences",
+        "title": "Visualize References",
+        "category": "ChaiScript"
+      },
+      {
+        "command": "chaiscript.visualizeSymbols",
+        "title": "Visualize Symbols",
+        "category": "ChaiScript"
+      },
+      {
+        "command": "chaiscript.generateCallGraph",
+        "title": "Generate Call Graph",
+        "category": "ChaiScript"
+      },
+      {
+        "command": "chaiscript.showCallGraphInCrabviz",
+        "title": "Show Call Graph in Crabviz",
+        "category": "ChaiScript"
+      },
+      {
+        "command": "chaiscript.showReferencesInCrabviz",
+        "title": "Show References in Crabviz",
+        "category": "ChaiScript"
+      },
+      {
+        "command": "chaiscript.showSymbolsInCrabviz",
+        "title": "Show Symbols in Crabviz",
+        "category": "ChaiScript"
+      },
+      {
+        "command": "chaiscript.showCallGraphBuiltin",
+        "title": "Show Call Graph (Built-in Viewer)",
+        "category": "ChaiScript",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "chaiscript.showReferencesBuiltin",
+        "title": "Show References (Built-in Viewer)",
+        "category": "ChaiScript",
+        "icon": "$(references)"
+      },
+      {
+        "command": "chaiscript.showSymbolsBuiltin",
+        "title": "Show Symbols (Built-in Viewer)",
+        "category": "ChaiScript",
+        "icon": "$(symbol-class)"
+      },
+      {
+        "command": "chaiscript.exportGraph",
+        "title": "Export Graph Data",
+        "category": "ChaiScript",
+        "icon": "$(export)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceExtname == .chai",
+          "command": "chaiscript.showReferencesBuiltin",
+          "group": "navigation@1"
+        },
+        {
+          "when": "resourceExtname == .chai",
+          "command": "chaiscript.showCallGraphBuiltin",
+          "group": "navigation@2"
+        },
+        {
+          "when": "resourceExtname == .chai",
+          "command": "chaiscript.showSymbolsBuiltin",
+          "group": "navigation@3"
+        },
+        {
+          "when": "resourceExtname == .chai",
+          "command": "chaiscript.exportGraph",
+          "group": "export@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "when": "resourceExtname == .chai",
+          "command": "chaiscript.showCallGraphBuiltin",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}
